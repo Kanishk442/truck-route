@@ -16,3 +16,5 @@ MIDDLEWARE = [
 # The built React app is served from the same origin.
 WHITENOISE_ROOT = BASE_DIR.parent / "frontend" / "dist"
 WHITENOISE_INDEX_FILE = True
+
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
