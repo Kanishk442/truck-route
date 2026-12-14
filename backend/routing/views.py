@@ -5,6 +5,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
 from . import risk, services
+from .weather import forecasts
 
 TRUCK_TIME_FACTOR = 1.15  # OSRM times are for cars
 
@@ -60,7 +61,7 @@ def plan(request):
 
         size, grid = corridor(routes)
         points = [p for r in routes for p in r["checkpoints"]]
-        weather = services.forecasts([cell(p["lat"], p["lon"]) for p in points] + grid, start, end)
+        weather = forecasts([cell(p["lat"], p["lon"]) for p in points] + grid, start, end)
 
         for r in routes:
             for p in r["checkpoints"]:
