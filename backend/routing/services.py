@@ -19,8 +19,8 @@ def _get(url, params):
         response.raise_for_status()
         return response.json()
     except (requests.RequestException, ValueError) as exc:
+        print("UPSTREAM:", exc, flush=True)
         raise UpstreamError("A map or weather service failed. Try again in a minute.") from exc
-
 
 def geocode(query):
     hits = _get("https://nominatim.openstreetmap.org/search",
